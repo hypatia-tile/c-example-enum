@@ -12,13 +12,11 @@ void affect(enum Color *c, int value) {
   *c = (enum Color)v;
 }
 
-enum Color *color;
-
 int main(int argc, char **argv) {
-  *color = RED;
+  enum Color color = RED;
   for (int i = 1; i < argc; i++) {
-    affect(color, atoi(argv[i]));
-    printf("%d\n", *color);
+    affect(&color, atoi(argv[i]));
+    printf("%d\n", color);
   }
-  return *color;
+  return color;
 }
